@@ -1,5 +1,5 @@
 # SnakeTheGame
 Classical Snake Game
 
-# Contributors
+## Contributors
 Lankin Artemiy
