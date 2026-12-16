@@ -5,3 +5,4 @@ Classical Snake Game
 Lankin Artemiy
 Liza Shcherba
 Ruslan Golovachenko
+E
