@@ -2,7 +2,8 @@
 Classical Snake Game
 
 ## Contributors
+Ivan Mohorev
 Lankin Artemiy
 Liza Shcherba
 Ruslan Golovachenko
-E
+Egor Smovzh
