@@ -123,3 +123,33 @@ gameLoop = setInterval(() => {
   update();
   draw();
 }, STEP_MS);
+
+const tryAgainButton = document.getElementById('tryAgainButton');
+const menuButton = document.getElementById('menuButton');
+
+if (tryAgainButton) {
+  tryAgainButton.addEventListener('click', () => {
+    clearInterval(gameLoop);
+    document.getElementById('gameOverDiv').style.display = 'none';
+    
+    snake.length = 0;
+    for (let i = 0; i < M; i++) {
+      snake.push({ x: (startX - i + N) % N, y: startY });
+    }
+    dir = { x: 1, y: 0 };
+    nextDir = { x: 1, y: 0 };
+    
+    draw();
+    gameLoop = setInterval(() => {
+      update();
+      draw();
+    }, STEP_MS);
+  });
+}
+
+if (menuButton) {
+  menuButton.addEventListener('click', () => {
+    window.location.href = 'mainMenu.html';
+  });
+}
+
