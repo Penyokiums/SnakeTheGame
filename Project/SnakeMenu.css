@@ -9,6 +9,11 @@ h1, h2, #ButtonDiv {
     text-align: center;
 }
 
+h1 {
+    margin: 0;
+    font-size: 64px;
+}
+
 .description {
     display: none;
     text-indent: 20px;
@@ -37,14 +42,50 @@ button {
     background-color: #05386B;
     border: 2px solid #379683;
     color: #EDF5E1;
-    width: 100px;
-    height: 50px;
 }
 
 footer {
     background-color: #379683;
-    height: 102px;
+    height: 123px;
 }
 
+main 
+{
+    position: fixed;
+    top: 20%;
+    justify-self: center;
+    text-align: center;
+}
 
+h3 
+{
+    margin: 0;
+    margin-bottom: 48px;
+    font-size: 16px;
+}
 
+a 
+{
+    display: block;
+    margin-bottom: 24px;
+}
+
+main button {
+    width: 100px;
+    height: 25px;
+}
+
+#ButtonDiv button {
+    width: 100px;
+    height: 50px;
+}
+
+#scoreboard 
+{
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    background-color: #05386B;
+    color: #EDF5E1;
+    padding: 5px;
+}
