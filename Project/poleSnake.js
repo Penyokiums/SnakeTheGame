@@ -22,17 +22,18 @@ for (let i = 0; i < M; i++) {
 
 let dir = { x: 1, y: 0 };
 let nextDir = { x: 1, y: 0 };
+let gameLoop;
 
 document.addEventListener('keydown', (e) => {
   const key = e.key.toLowerCase();
 
-  if (key === 'arrowup' || key === 'w') {
+  if (key === 'arrowup' || key === 'w' || key === 'ц') {
     if (dir.y !== 1) nextDir = { x: 0, y: -1 };
-  } else if (key === 'arrowdown' || key === 's') {
+  } else if (key === 'arrowdown' || key === 's' || key === 'ы') {
     if (dir.y !== -1) nextDir = { x: 0, y: 1 };
-  } else if (key === 'arrowleft' || key === 'a') {
+  } else if (key === 'arrowleft' || key === 'a' || key === 'ф') {
     if (dir.x !== 1) nextDir = { x: -1, y: 0 };
-  } else if (key === 'arrowright' || key === 'd') {
+  } else if (key === 'arrowright' || key === 'd' || key === 'в') {
     if (dir.x !== -1) nextDir = { x: 1, y: 0 };
   } else {
     return;
@@ -50,6 +51,17 @@ function update() {
     y: (head.y + dir.y + N) % N
   };
 
+
+  const gameOverDiv = document.getElementById("gameOverDiv");
+  // Условие Гейм Овера
+  if (snake.slice(0, -1).some(segment => segment.x === newHead.x && segment.y === newHead.y)) {
+    clearInterval(gameLoop);
+    gameOverDiv.style.display = 'block';
+    draw();
+
+    return;
+  }
+
   snake.unshift(newHead);
   snake.pop();
 }
@@ -57,7 +69,7 @@ function update() {
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  ctx.strokeStyle = '#d0d7de';
+  ctx.strokeStyle = '#5ed35ecb';
   ctx.lineWidth = 1;
   for (let i = 0; i <= N; i++) {
     const pos = i * CELL_SIZE;
@@ -82,10 +94,32 @@ function draw() {
       CELL_SIZE - 2
     );
   });
+
+  
+  const markerCenterX = ((snake[0].x + dir.x + N) % N + 0.5) * CELL_SIZE - dir.x * 5;
+  const markerCenterY = ((snake[0].y + dir.y + N) % N + 0.5) * CELL_SIZE - dir.y * 5;
+  const perpendicular = { x: -dir.y, y: dir.x };
+
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.moveTo(
+    markerCenterX + dir.x * 4,
+    markerCenterY + dir.y * 4
+  );
+  ctx.lineTo(
+    markerCenterX - dir.x * 2 + perpendicular.x * 4,
+    markerCenterY - dir.y * 2 + perpendicular.y * 4
+  );
+  ctx.lineTo(
+    markerCenterX - dir.x * 2 - perpendicular.x * 4,
+    markerCenterY - dir.y * 2 - perpendicular.y * 4
+  );
+  ctx.closePath();
+  ctx.fill();
 }
 
 draw();
-setInterval(() => {
+gameLoop = setInterval(() => {
   update();
   draw();
 }, STEP_MS);

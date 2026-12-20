@@ -107,6 +107,7 @@ main #gameOverDiv {
     position: absolute;
     right: 100px;
     top: 200px;
+    display: none;
 
     padding: 5px;
 
