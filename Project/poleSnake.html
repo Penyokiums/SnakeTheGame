@@ -4,21 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Змейка</title>
-  <style>
-    canvas {
-      border: solid 1px black;
-    }
-  </style>
+  <link href="poleSnake.css" rel="stylesheet">
 </head>
 
 <body>
+  <header>
+    <h1>Змейка</h1>
+  </header>
   <main>
-    <div>
-      <h1>Змейка</h1>
-    </div>
 
-    <canvas id="gameCanvas" width="400" height="400"
-            aria-label="Игровое поле Змейки"></canvas>
+      <div id="scoreDiv">
+        Счёт<br>
+        <span>
+          <span id="score">0000</span>
+          очков
+        </span>
+      </div>
+
+      <canvas id="gameCanvas" aria-label="Игровое поле Змейки"></canvas>
+
+      <button id="exitButton">
+        Выход
+      </button>
+
+      <div id="gameOverDiv">
+        <h2>DEBUG</h2>
+        Это окно предлагаю выводить при проигрыше с соотвествующим текстом, ну и может ещё какой-нибудь инфой, по типу сколько яблок было съедено. В общем это div для того, кто будет делать геймовер
+        <button id="tryAgainButton">
+          Ещё раз?
+        </button>
+      </div>
+
   </main>
 </body>
 </html>
