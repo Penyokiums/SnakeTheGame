@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Slimamif";
-    src: url(fonts/Slimamif.ttf);
+    src: url(../assets/fonts/Slimamif.ttf);
 }
 
 
@@ -37,7 +37,7 @@ main {
     min-height: 90vh;
     padding: 30px;
 
-    background-image: url(sprites/bg_dot.svg);
+    background-image: url(../assets/sprites/bg_dot.svg);
     background-position: 0 0;
     background-repeat: repeat;
 
