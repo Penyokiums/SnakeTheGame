@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Меню змейки</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="SnakeMenu.css">
+    </head>
+    <body>
+        <header>
+            <h1>Змейка</h1>
+        </header>
+
+        <section id="ButtonSect">
+            <h2>Выбор режимов</h2>
+            <div id="ButtonDiv">
+                <button onclick="FirstBut()">Первый</button>
+                <button onclick="SecondBut()">Второй</button>
+                <button onclick="ThirdBut()">Третий</button>
+                <button onclick="FourthBut()">Четвертый</button>
+            </div>
+        </section>
+
+        <section id="DescriptionSect">
+            <h2>Описание режимов</h2>
+            <div id="DescriptionDiv">
+                <div class="description" id="FirstDesc">Первый режим</div>
+                <div class="description" id="SecondDesc">Второй режим</div>
+                <div class="description" id="ThirdDesc">Третий режим</div>
+                <div class="description" id="FourthDesc">Четвертый режим</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Низ</p>
+        </footer>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="SnakeMenu.js"></script>
+    </body>
+</html>
