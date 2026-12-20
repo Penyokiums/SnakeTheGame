@@ -51,9 +51,8 @@ footer {
 
 main 
 {
-    position: fixed;
-    top: 20%;
-    justify-self: center;
+    width: fit-content;
+    margin: 12% auto;
     text-align: center;
 }
 
