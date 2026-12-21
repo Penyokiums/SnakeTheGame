@@ -20,6 +20,35 @@ for (let i = 0; i < M; i++) {
   });
 }
 
+function createApple() {
+  const freeCells = [];
+
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const occupied = snake.some(segment => segment.x === x && segment.y === y);
+
+      if (!occupied) {
+        freeCells.push({ x, y });
+      }
+    }
+  }
+
+  if (freeCells.length === 0) {
+    return null; // свободных клеток больше нет
+  }
+
+  return freeCells[Math.floor(Math.random() * freeCells.length)];
+}
+
+let apple = createApple();
+
+let score = 0;
+const scoreElement = document.getElementById('score');
+
+function updateScore() {
+  scoreElement.textContent = String(score).padStart(4, '0');
+}
+
 let dir = { x: 1, y: 0 };
 let nextDir = { x: 1, y: 0 };
 let gameLoop;
@@ -51,19 +80,36 @@ function update() {
     y: (head.y + dir.y + N) % N
   };
 
+  const ateApple =
+    apple !== null &&
+    newHead.x === apple.x &&
+    newHead.y === apple.y;
 
   const gameOverDiv = document.getElementById("gameOverDiv");
-  // Условие Гейм Овера
-  if (snake.slice(0, -1).some(segment => segment.x === newHead.x && segment.y === newHead.y)) {
+
+  // Если яблоко съедено, хвост не сдвинется — проверяем всю змейку.
+  // Иначе хвост освободит клетку, поэтому его не проверяем.
+  const bodyToCheck = ateApple ? snake : snake.slice(0, -1);
+
+  if (bodyToCheck.some(segment =>
+    segment.x === newHead.x && segment.y === newHead.y
+  )) {
     clearInterval(gameLoop);
     gameOverDiv.style.display = 'block';
     draw();
-
     return;
   }
 
   snake.unshift(newHead);
+
+  if (ateApple) {
+  score++;
+  updateScore();
+
+  apple = createApple();
+} else {
   snake.pop();
+}
 }
 
 function draw() {
@@ -84,6 +130,19 @@ function draw() {
     ctx.lineTo(canvas.width, pos);
     ctx.stroke();
   }
+
+  if (apple) {
+  ctx.fillStyle = '#e53935';
+  ctx.beginPath();
+  ctx.arc(
+    (apple.x + 0.5) * CELL_SIZE,
+    (apple.y + 0.5) * CELL_SIZE,
+    CELL_SIZE * 0.32,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+}
 
   snake.forEach((segment, index) => {
     ctx.fillStyle = index === 0 ? '#124583' : '#2c51ad';
@@ -136,6 +195,12 @@ if (tryAgainButton) {
     for (let i = 0; i < M; i++) {
       snake.push({ x: (startX - i + N) % N, y: startY });
     }
+
+    apple = createApple();
+
+    score = 0;
+    updateScore();
+
     dir = { x: 1, y: 0 };
     nextDir = { x: 1, y: 0 };
     
