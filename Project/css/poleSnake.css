@@ -35,7 +35,13 @@ header h1 {
 
 main {
     min-height: 90vh;
-    padding: 30px;
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 500px) minmax(220px, 1fr);
+    grid-template-rows: 1fr;
+    column-gap: 24px;
+    row-gap: 16px;
+    align-items: center;
+    justify-items: center;
 
     background-image: url(../assets/sprites/bg_dot.svg);
     background-position: 0 0;
@@ -57,10 +63,8 @@ main {
     text-shadow: rgba(212, 240, 255, 0.84) 0 0 20px;
 }
 main #scoreDiv {
-    position: absolute;
-    left: 130px;
-    top: 180px;
-
+    grid-column: 1;
+    grid-row: 1;
 
     text-align: center;
 }
@@ -72,12 +76,14 @@ main #scoreDiv #score {
 }
 main canvas {
     display: block;
+    grid-column: 2;
+    grid-row: 1;
 
-    margin: 0 auto;
+    margin: 0;
     border: 5px solid rgb(0, 133, 0);
 
-    width: 500px;
-    height: 500px;
+    width: min(500px, 100%);
+    aspect-ratio: 1;
     background-color: rgb(59, 141, 59);
 }
 main button {
@@ -90,12 +96,6 @@ main button {
     font-family: Slimamif;
     font-size: 30px;
 }
-main button#exitButton
-{
-    position: absolute;
-    left: 196px;
-    top: 520px;
-}
 main button:hover {
     background-color: rgb(79, 146, 79);
 }
@@ -104,16 +104,16 @@ main button:active {
 }
 
 main #gameOverDiv {
-    position: absolute;
-    right: 100px;
-    top: 200px;
+    grid-column: 3;
+    grid-row: 1;
     display: none;
 
     padding: 5px;
 
     border: 5px solid rgb(0, 133, 0);
 
-    width: 300px;
+    width: min(300px, 100%);
+    box-sizing: border-box;
     background-color: rgb(59, 141, 59);
 
     font-size: 20px;
@@ -122,6 +122,26 @@ main #gameOverDiv {
 #gameOverDiv button {
     display: block;
     margin: 3px auto;
+}
+@media (max-width: 1050px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+    }
+    main #scoreDiv,
+    main canvas,
+    main #gameOverDiv {
+        grid-column: 1;
+    }
+    main #scoreDiv {
+        grid-row: 1;
+    }
+    main canvas {
+        grid-row: 2;
+    }
+    main #gameOverDiv {
+        grid-row: 3;
+    }
 }
 .theme-classic {
   --field-bg: rgb(59, 141, 59);
