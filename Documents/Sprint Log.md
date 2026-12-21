@@ -16,7 +16,7 @@
 ## 4. Понедельник-Вторник (1-ая половина дня)
 - JS: режимы игры - Артемий
 - JS: кастомизация - Лиза
-- JS: max score - Иван: eto kakoi-to anshlak mi ne budem eto delat'
+- JS: max score - Иван: eto kakoi-to anshlak mi ne budem eto delat' (ya potom cho-nibud'  vmesto etovo bonusom sdelayu)
 - JS: звуки - Руслан
 - JS: анимации - Руслан
 ## 5. Вторник (2-ая половина дня)
