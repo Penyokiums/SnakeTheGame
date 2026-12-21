@@ -1,4 +1,16 @@
 "use strict"
+let CustomVisible = false;
+
+function ShowCustom() {
+    if (!CustomVisible) {
+        $("#CustomMenu").css("display", "block");
+        CustomVisible = true;
+    }
+    else {
+        $("#CustomMenu").css("display", "none");
+        CustomVisible = false;
+    }
+}
 
 $("#FirstDesc").css("display", "block");
 let NowVisible = 1;

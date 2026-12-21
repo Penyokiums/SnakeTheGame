@@ -1,21 +1,47 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>Змейка</title>
-  <link rel="stylesheet" href="css/Menu.css">
+	<head>
+	<meta charset="UTF-8">
+	<title>Змейка</title>
+	<link rel="stylesheet" href="css/Menu.css">
 
-</head>
-<body>
-  <main>
-    <h1>ЗМЕЙКА</h1>
-    <h3>Групповой проект по ВвРПО</h3>
-    <a href="poleSnake.html"><button>Играть</button></a>
-    <a href="customMenu.html"><button>Настройки</button></a>
-  </main>
+	</head>
+	<body>
+		<main>
+			<h1>ЗМЕЙКА</h1>
+			<h3>Групповой проект по ВвРПО</h3>
+			<a href="poleSnake.html"><button>Играть</button></a>
+			<button onclick="ShowCustom()">Настройки</button>
+		</main>
 
-  <div id="scoreboard">
-    <h2>Таблица счёта</h2>
-  </div>
-</body>
+		<section id="CustomMenu">
+			<h2>Выбор режимов</h2>
+			<div id="ButtonDiv">
+				<button onclick="FirstBut()">Первый</button>
+				<button onclick="SecondBut()">Второй</button>
+				<button onclick="ThirdBut()">Третий</button>
+				<button onclick="FourthBut()">Четвертый</button>
+			</div>
+
+			<h2>Описание режимов</h2>
+			<div id="DescriptionDiv">
+				<div class="description" id="FirstDesc">Первый режим</div>
+				<div class="description" id="SecondDesc">Второй режим</div>
+				<div class="description" id="ThirdDesc">Третий режим</div>
+				<div class="description" id="FourthDesc">Четвертый режим</div>
+			</div>
+		</section>
+
+		<div id="scoreboard">
+			<h2>Таблица счёта</h2>
+		</div>
+
+		<footer>
+            Низ
+            <!-- Добавь сюда или куда-либо кнопки чтоб вернуться в меню или кнопку чтоб играть -->
+        </footer>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="js/customMenu.js"></script>
+	</body>
 </html>
