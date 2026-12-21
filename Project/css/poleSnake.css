@@ -123,3 +123,27 @@ main #gameOverDiv {
     display: block;
     margin: 3px auto;
 }
+.theme-classic {
+  --field-bg: rgb(59, 141, 59);
+  --field-border: rgb(0, 133, 0);
+  --snake-head: #1e8449;
+  --snake-body: #2ecc71;
+}
+.theme-fire {
+  --field-bg: #4a1c17;
+  --field-border: #922b21;
+  --snake-head: #ff7675;
+  --snake-body: #e74c3c;
+}
+.theme-ocean {
+  --field-bg: #1b3b5c;
+  --field-border: #1f618d;
+  --snake-head: #74b9ff;
+  --snake-body: #3498db;
+}
+.theme-gold {
+  --field-bg: #4a3f11;
+  --field-border: #b7950b;
+  --snake-head: #ffeaa7;
+  --snake-body: #f1c40f;
+}
