@@ -46,7 +46,11 @@ button {
 
 footer {
     background-color: #379683;
-    height: 123px;
+    min-height: 123px;
+    position: fixed;
+    width: 100%;
+    padding: 10px 20px;
+    bottom: 0%;
 }
 
 main 
