@@ -69,6 +69,12 @@ function initApples() {
   }
 }
 
+function easeOutBack(t) {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
 function createApple() {
   const freeCells = [];
 
@@ -87,7 +93,12 @@ function createApple() {
     return null;
   }
 
-  return freeCells[Math.floor(Math.random() * freeCells.length)];
+  const chosen = freeCells[Math.floor(Math.random() * freeCells.length)];
+  return {
+    x: chosen.x,
+    y: chosen.y,
+    spawnTime: Date.now()
+  };
 }
 
 function reverseSnake() {
@@ -183,30 +194,42 @@ function draw() {
 
   ctx.imageSmoothingEnabled = false;
 
+   const SPAWN_DURATION = 250; // длительность анимации в мс
+  const now = Date.now();
+
   apples.forEach(apple => {
+    const elapsed = now - (apple.spawnTime || 0);
+    const progress = Math.min(1, Math.max(0, elapsed / SPAWN_DURATION));
+    const scale = progress < 1 ? easeOutBack(progress) : 1;
+
+    const centerX = (apple.x + 0.5) * CELL_SIZE;
+    const centerY = (apple.y + 0.5) * CELL_SIZE;
+
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = Math.min(1, progress * 1.5);
+
     if (appleImg.complete && appleImg.naturalWidth > 0) {
       const padding = Math.floor(CELL_SIZE * 0.1);
       const size = CELL_SIZE - padding * 2;
       ctx.drawImage(
         appleImg,
-        Math.round(apple.x * CELL_SIZE + padding),
-        Math.round(apple.y * CELL_SIZE + padding),
+        -size / 2,
+        -size / 2,
         size,
         size
       );
     } else {
       ctx.fillStyle = '#e53935';
       ctx.beginPath();
-      ctx.arc(
-        (apple.x + 0.5) * CELL_SIZE,
-        (apple.y + 0.5) * CELL_SIZE,
-        CELL_SIZE * 0.32,
-        0,
-        Math.PI * 2
-      );
+      ctx.arc(0, 0, CELL_SIZE * 0.32, 0, Math.PI * 2);
       ctx.fill();
     }
+
+    ctx.restore();
   });
+
 
   snake.forEach((segment, index) => {
     ctx.fillStyle = getSnakeColor(index === 0);

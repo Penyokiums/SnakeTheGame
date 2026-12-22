@@ -65,10 +65,16 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Игровой цикл
-draw();
+// Плавная отрисовка (60 FPS)
+function renderLoop() {
+  draw();
+  requestAnimationFrame(renderLoop);
+}
+requestAnimationFrame(renderLoop);
+
+// Логический цикл змейки (раз в STEP_MS)
 gameLoop = setInterval(() => {
   update();
-  draw();
 }, STEP_MS);
 
 const tryAgainButton = document.getElementById('tryAgainButton');
@@ -95,10 +101,8 @@ if (tryAgainButton) {
     initApples();
     resetHungerTimer();
 
-    draw();
     gameLoop = setInterval(() => {
       update();
-      draw();
     }, STEP_MS);
   });
 }
@@ -110,3 +114,4 @@ if (menuButton) {
     window.location.href = 'mainMenu.html';
   });
 }
+
