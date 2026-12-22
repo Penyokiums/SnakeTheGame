@@ -20,6 +20,7 @@ function SetMode(newMode) {
 const AllThemes = "theme-classic theme-fire theme-ocean theme-gold";
 let currentTheme = localStorage.getItem("snakeTheme") || "theme-classic";
 
+
 $("body").removeClass(AllThemes).addClass(currentTheme);
 $(`#ThemeDiv button[data-theme="${currentTheme}"]`).addClass("active");
 
@@ -33,6 +34,16 @@ function SetTheme(newTheme) {
     }
 }
 
+let currentFruit = localStorage.getItem("snakeFruit") || "ябко.png";
+$(`#FruitDiv button[data-fruit="${currentFruit}"]`).addClass("active");
+
+function SetFruit(newFruit) {
+    currentFruit = newFruit;
+    localStorage.setItem("snakeFruit", newFruit);
+    $("#FruitDiv button").removeClass("active");
+    $(`#FruitDiv button[data-fruit="${newFruit}"]`).addClass("active");
+}
+
 // 4. Сохранение и установка размера поля
 let currentSize = localStorage.getItem("snakeSize") || "20";
 
@@ -44,3 +55,5 @@ function SetSize(newSize) {
     localStorage.setItem("snakeSize", newSize);
     $("#sizeValue").text(newSize + "x" + newSize);
 }
+
+
