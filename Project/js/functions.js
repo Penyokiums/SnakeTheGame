@@ -145,8 +145,10 @@ function update() {
   snake.unshift(newHead);
 
   if (ateApple) {
+    const eatingSound = new Audio('assets/sounds/EatingSound.mp3');
     score++;
     updateScore();
+    eatingSound.play();
     apples.splice(eatenIndex, 1);
 
     if (gameMode === 'flip') {
