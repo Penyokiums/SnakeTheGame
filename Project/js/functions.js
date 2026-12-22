@@ -1,18 +1,96 @@
+function getThemeColor(varName, fallback) {
+  const value = getComputedStyle(document.body).getPropertyValue(varName).trim();
+  return value || fallback;
+}
+
+function colorToRgb(colorStr) {
+  const temp = document.createElement('div');
+  temp.style.color = colorStr;
+  document.body.appendChild(temp);
+  const computed = getComputedStyle(temp).color;
+  document.body.removeChild(temp);
+
+  const match = computed.match(/\d+/g);
+  return match
+    ? { r: Number(match[0]), g: Number(match[1]), b: Number(match[2]) }
+    : { r: 18, g: 69, b: 131 };
+}
+
+function triggerGameOver() {
+  clearInterval(gameLoop);
+  clearTimeout(hungerTimer);
+  document.getElementById('gameOverDiv').style.display = 'block';
+  draw();
+}
+
+function resetHungerTimer() {
+  clearTimeout(hungerTimer);
+  lastEatTime = Date.now();
+  if (gameMode === 'hungry') {
+    hungerTimer = setTimeout(() => {
+      triggerGameOver();
+    }, 15000);
+  }
+}
+
+function getSnakeColor(isHead) {
+  const cssColor = isHead
+    ? getThemeColor('--snake-head', '#124583')
+    : getThemeColor('--snake-body', '#2c51ad');
+
+  if (gameMode !== 'hungry') {
+    return cssColor;
+  }
+
+  const start = colorToRgb(cssColor);
+  const end = isHead ? { r: 27, g: 138, b: 47 } : { r: 56, g: 196, b: 78 };
+
+  const elapsed = Date.now() - lastEatTime;
+  const progress = Math.min(1, Math.max(0, elapsed / 15000));
+
+  const r = Math.round(start.r + (end.r - start.r) * progress);
+  const g = Math.round(start.g + (end.g - start.g) * progress);
+  const b = Math.round(start.b + (end.b - start.b) * progress);
+
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function initApples() {
+  apples = [];
+
+  if (gameMode === 'garden') {
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const occupied = snake.some(segment => segment.x === x && segment.y === y);
+        if (!occupied) {
+          apples.push({ x, y });
+        }
+      }
+    }
+  } else {
+    const firstApple = createApple();
+    if (firstApple) {
+      apples.push(firstApple);
+    }
+  }
+}
+
 function createApple() {
   const freeCells = [];
 
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
-      const occupied = snake.some(segment => segment.x === x && segment.y === y);
+      const occupiedBySnake = snake.some(segment => segment.x === x && segment.y === y);
+      const occupiedByApple = apples.some(a => a.x === x && a.y === y);
 
-      if (!occupied) {
+      if (!occupiedBySnake && !occupiedByApple) {
         freeCells.push({ x, y });
       }
     }
   }
 
   if (freeCells.length === 0) {
-    return null; // свободных клеток больше нет
+    return null;
   }
 
   const cell = freeCells[Math.floor(Math.random() * freeCells.length)];
@@ -28,11 +106,32 @@ function createApple() {
   };
 }
 
+function reverseSnake() {
+  snake.reverse();
+
+  if (snake.length >= 2) {
+    const newHead = snake[0];
+    const neck = snake[1];
+
+    let dx = newHead.x - neck.x;
+    let dy = newHead.y - neck.y;
+
+    if (dx > 1) dx = -1;
+    if (dx < -1) dx = 1;
+    if (dy > 1) dy = -1;
+    if (dy < -1) dy = 1;
+
+    dir = { x: dx, y: dy };
+    nextDir = { x: dx, y: dy };
+  } else {
+    dir = { x: -dir.x, y: -dir.y };
+    nextDir = { x: dir.x, y: dir.y };
+  }
+}
 
 function updateScore() {
   scoreElement.textContent = String(score).padStart(4, '0');
 }
-
 
 function update() {
   dir = nextDir;
@@ -43,25 +142,13 @@ function update() {
     y: (head.y + dir.y + N) % N
   };
 
-  const ateApple =
-    apple !== null &&
-    newHead.x === apple.x &&
-    newHead.y === apple.y;
+  const eatenIndex = apples.findIndex(a => a.x === newHead.x && a.y === newHead.y);
+  const ateApple = eatenIndex !== -1;
 
-  const gameOverDiv = document.getElementById("gameOverDiv");
-
-  // Если яблоко съедено, хвост не сдвинется — проверяем всю змейку.
-  // Иначе хвост освободит клетку, поэтому его не проверяем.
   const bodyToCheck = ateApple ? snake : snake.slice(0, -1);
 
-  // Game Over
-  if (bodyToCheck.some(segment =>
-    segment.x === newHead.x && segment.y === newHead.y
-  )) {
-    clearInterval(gameLoop);
-    gameOverDiv.style.display = 'block';
-    draw();
-
+  if (bodyToCheck.some(segment => segment.x === newHead.x && segment.y === newHead.y)) {
+    triggerGameOver();
     return;
   }
 
@@ -77,11 +164,25 @@ function update() {
   }
 }
 
+    if (gameMode !== 'garden') {
+      const nextApple = createApple();
+      if (nextApple) {
+        apples.push(nextApple);
+      }
+    }
+
+    if (gameMode === 'hungry') {
+      resetHungerTimer();
+    }
+   else {
+    snake.pop();
+  }
+
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  ctx.strokeStyle = '#5ed35ecb';
+  ctx.strokeStyle = getThemeColor('--grid-line', '#5ed35ecb');
   ctx.lineWidth = 1;
   for (let i = 0; i <= N; i++) {
     const pos = i * CELL_SIZE;
@@ -125,7 +226,7 @@ function draw() {
   }
 
   snake.forEach((segment, index) => {
-    ctx.fillStyle = index === 0 ? '#124583' : '#2c51ad';
+    ctx.fillStyle = getSnakeColor(index === 0);
     ctx.fillRect(
       segment.x * CELL_SIZE + 1,
       segment.y * CELL_SIZE + 1,
