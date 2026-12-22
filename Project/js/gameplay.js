@@ -10,31 +10,9 @@ const ctx = canvas.getContext('2d');
 canvas.width = N * CELL_SIZE;
 canvas.height = N * CELL_SIZE;
 
-// Загружаем спрайты фруктов
-const fruitPaths = [
-  'assets/sprites/виноград.svg',
-  'assets/sprites/вишня.svg',
-  'assets/sprites/кокос.svg',
-  'assets/sprites/ябко.svg'
-];
-
-const fruitSprites = fruitPaths.map((src) => {
-  const img = new Image();
-  img.src = src;
-  return img;
-});
-
 const startX = Math.floor(N / 2);
 const startY = Math.floor(N / 2);
 const snake = [];
-
-// Визуальное заполнение змейки
-for (let i = 0; i < M; i++) {
-  snake.push({
-    x: (startX - i + N) % N,
-    y: startY
-  });
-}
 
 let apple = createApple();
 
@@ -47,35 +25,15 @@ let gameLoop;
 let hungerTimer;
 let lastEatTime = Date.now();
 
-// Функция создания яблока со случайным спрайтом
-function createApple() {
-  let newApple;
-  do {
-    newApple = {
-      x: Math.floor(Math.random() * N),
-      y: Math.floor(Math.random() * N),
-      spriteIndex: Math.floor(Math.random() * fruitSprites.length)
-    };
-  } while (snake.some((segment) => segment.x === newApple.x && segment.y === newApple.y));
-
-  return newApple;
+// Визуальное заполнение змейки
+for (let i = 0; i < M; i++) {
+  snake.push({
+    x: (startX - i + N) % N,
+    y: startY
+  });
 }
 
-// Отрисовка яблока (вызывай внутри своей функции draw())
-function drawApple() {
-  const sprite = fruitSprites[apple.spriteIndex];
-  if (sprite && sprite.complete) {
-    ctx.drawImage(
-      sprite,
-      apple.x * CELL_SIZE,
-      apple.y * CELL_SIZE,
-      CELL_SIZE,
-      CELL_SIZE
-    );
-  }
-}
-
-// Управление (в исходном виде)
+// Управление
 document.addEventListener('keydown', (e) => {
   const key = e.key.toLowerCase();
 
@@ -100,6 +58,7 @@ gameLoop = setInterval(() => {
   update();
   draw();
 }, STEP_MS);
+
 
 const tryAgainButton = document.getElementById('tryAgainButton');
 const menuButton = document.getElementById('menuButton');
@@ -140,3 +99,7 @@ if (menuButton) {
     window.location.href = 'mainMenu.html';
   });
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> parent of eb4f265 (added sprites for apples, also fixed emount of score that you have after eating the apple)
