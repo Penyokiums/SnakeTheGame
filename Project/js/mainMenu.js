@@ -87,3 +87,34 @@ function ShowNew(NewVisible) {
         console.log("Nothing changed");
     }
 }
+const AllThemes = "theme-classic theme-fire theme-ocean theme-gold";
+let NowTheme = localStorage.getItem("snakeTheme") || "theme-classic";
+
+$("body").removeClass(AllThemes).addClass(NowTheme);
+
+function ClassicTheme() {
+    SetTheme("theme-classic");
+}
+
+function FireTheme() {
+    SetTheme("theme-fire");
+}
+
+function OceanTheme() {
+    SetTheme("theme-ocean");
+}
+
+function GoldTheme() {
+    SetTheme("theme-gold");
+}
+
+function SetTheme(NewTheme) {
+    if (NowTheme !== NewTheme) {
+        $("body").removeClass(AllThemes).addClass(NewTheme);
+        localStorage.setItem("snakeTheme", NewTheme);
+        NowTheme = NewTheme;
+        console.log("Theme is now: " + NewTheme);
+    } else {
+        console.log("Theme already active");
+    }
+}
