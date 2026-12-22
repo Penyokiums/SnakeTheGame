@@ -17,42 +17,42 @@
 			<button onclick="ShowCustom()">Настройки</button>
 		</main>
 
-	<div id="CustomMenu">
-		<h2>Выбор режимов</h2>
-		<div id="ButtonDiv">
-			<div class="mode-item">
-				<button type="button">Классика</button>
-				<div class="description">Скучно двигайтесь скучной змейкой и скучно собирайте скучные яблоки чтоб скучно становиться больше</div>
+		<div id="CustomMenu">
+			<h2>Выбор режимов</h2>
+			<div id="ButtonDiv">
+				<div class="mode-item">
+					<button type="button" data-mode="classic" onclick="SetMode('classic')">Классика</button>
+					<div class="description">Традиционная игра без особенностей</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="flip" onclick="SetMode('flip')">Переворот</button>
+					<div class="description">Описание режима переворот</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="garden" onclick="SetMode('garden')">Яблочный сад</button>
+					<div class="description">Описание яблочного сада</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="hungry" onclick="SetMode('hungry')">Хангри снейк</button>
+					<div class="description">Описание хангри снейк</div>
+				</div>
 			</div>
-			<div class="mode-item">
-				<button type="button">Переворот</button>
-				<div class="description">От каждого яблока у змейки слетает башня и она делает очень крутой и сваговый 360 переворот</div>
+
+			<h2>Цветовая тема</h2>
+			<div id="ThemeDiv">
+				<button type="button" data-theme="theme-classic" onclick="SetTheme('theme-classic')">Классика</button>
+				<button type="button" data-theme="theme-fire" onclick="SetTheme('theme-fire')">Огонь</button>
+				<button type="button" data-theme="theme-ocean" onclick="SetTheme('theme-ocean')">Океан</button>
+				<button type="button" data-theme="theme-gold" onclick="SetTheme('theme-gold')">Золото</button>
 			</div>
-			<div class="mode-item">
-				<button type="button">Яблочный сад</button>
-				<div class="description">Вы находитесь на яблочном поле на даче деда, который из-за деменции забыл про нее</div>
-			</div>
-			<div class="mode-item">
-				<button type="button">Хангри снейк</button>
-				<div class="description">Змейка живет по правилам реальной жизни, а именно: ты можешь умереть от голода</div>
+
+
+			<h2>Размер поля</h2>
+			<div id="SizeDiv">
+				<input type="range" id="fieldSize" min="10" max="30" step="5" value="20" oninput="SetSize(this.value)">
+				<div id="sizeValue">20x20</div>
 			</div>
 		</div>
-
-		<h2>Цветовая тема</h2>
-		<div id="ThemeDiv">
-			<button type="button">Классика</button>
-			<button type="button">Огонь</button>
-			<button type="button">Океан</button>
-			<button type="button">Золото</button>
-		</div>
-
-		<h2>Размер поля</h2>
-		<div id="SizeDiv">
-			<input type="range" id="fieldSize" min="10" max="30" step="5" value="20" oninput="sizeValue.textContent = this.value + 'x' + this.value">
-			<div id="sizeValue">20x20</div>
-		</div>
-	</div>
-
 
 	<footer>
 	</footer>

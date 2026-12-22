@@ -1,120 +1,46 @@
-"use strict"
+"use strict";
 
-let CustomVisible = false;
-
+// 1. Открытие и закрытие окна настроек
 function ShowCustom() {
-    if (!CustomVisible) {
-        $("#CustomMenu").css("display", "block");
-        CustomVisible = true;
-    }
-    else {
-        $("#CustomMenu").css("display", "none");
-        CustomVisible = false;
-    }
+    $("#CustomMenu").toggle();
 }
 
-$("#FirstDesc").css("display", "block");
-let NowVisible = 1;
+// 2. Сохранение, выбор и подсветка режима игры
+let currentMode = localStorage.getItem("snakeMode") || "classic";
+$(`#ButtonDiv button[data-mode="${currentMode}"]`).addClass("active");
 
-function FirstBut() {
-    ShowNew(1);
+function SetMode(newMode) {
+    currentMode = newMode;
+    localStorage.setItem("snakeMode", newMode);
+    $("#ButtonDiv button").removeClass("active");
+    $(`#ButtonDiv button[data-mode="${newMode}"]`).addClass("active");
 }
 
-function SecondBut() {
-    ShowNew(2);
-}
-
-function ThirdBut() {
-    ShowNew(3);
-}
-
-function FourthBut() {
-    ShowNew(4);
-}
-
-function ShowNew(NewVisible) {
-    if (NowVisible != NewVisible) {
-        switch (NowVisible) {
-            case 1: {
-                $("#FirstDesc").css("display", "none");
-                break;
-            }
-
-            case 2: {
-                $("#SecondDesc").css("display", "none");
-                break;
-            }
-
-            case 3: {
-                $("#ThirdDesc").css("display", "none");
-                break;
-            }
-
-            case 4: {
-                $("#FourthDesc").css("display", "none");
-                break;
-            }
-        }
-
-        switch (NewVisible) {
-            case 1: {
-                $("#FirstDesc").css("display", "block");
-                console.log("First description is now visible");
-                break;
-            }
-
-            case 2: {
-                $("#SecondDesc").css("display", "block");
-                console.log("Second description is now visible");
-                break;
-            }
-
-            case 3: {
-                $("#ThirdDesc").css("display", "block");
-                console.log("Third description is now visible");
-                break;
-            }
-
-            case 4: {
-                $("#FourthDesc").css("display", "block");
-                console.log("Fourth description is now visible");
-                break;
-            }
-        }
-        NowVisible = NewVisible;
-    }
-    else {
-        console.log("Nothing changed");
-    }
-}
+// 3. Сохранение, применение и подсветка цветовой темы
 const AllThemes = "theme-classic theme-fire theme-ocean theme-gold";
-let NowTheme = localStorage.getItem("snakeTheme") || "theme-classic";
+let currentTheme = localStorage.getItem("snakeTheme") || "theme-classic";
 
-$("body").removeClass(AllThemes).addClass(NowTheme);
+$("body").removeClass(AllThemes).addClass(currentTheme);
+$(`#ThemeDiv button[data-theme="${currentTheme}"]`).addClass("active");
 
-function ClassicTheme() {
-    SetTheme("theme-classic");
-}
-
-function FireTheme() {
-    SetTheme("theme-fire");
-}
-
-function OceanTheme() {
-    SetTheme("theme-ocean");
-}
-
-function GoldTheme() {
-    SetTheme("theme-gold");
-}
-
-function SetTheme(NewTheme) {
-    if (NowTheme !== NewTheme) {
-        $("body").removeClass(AllThemes).addClass(NewTheme);
-        localStorage.setItem("snakeTheme", NewTheme);
-        NowTheme = NewTheme;
-        console.log("Theme is now: " + NewTheme);
-    } else {
-        console.log("Theme already active");
+function SetTheme(newTheme) {
+    if (currentTheme !== newTheme) {
+        $("body").removeClass(AllThemes).addClass(newTheme);
+        localStorage.setItem("snakeTheme", newTheme);
+        currentTheme = newTheme;
+        $("#ThemeDiv button").removeClass("active");
+        $(`#ThemeDiv button[data-theme="${newTheme}"]`).addClass("active");
     }
+}
+
+// 4. Сохранение и установка размера поля
+let currentSize = localStorage.getItem("snakeSize") || "20";
+
+$("#fieldSize").val(currentSize);
+$("#sizeValue").text(currentSize + "x" + currentSize);
+
+function SetSize(newSize) {
+    currentSize = newSize;
+    localStorage.setItem("snakeSize", newSize);
+    $("#sizeValue").text(newSize + "x" + newSize);
 }
