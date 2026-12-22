@@ -2,7 +2,6 @@ const N = 20; //размер поля
 const M = 8; //длина змейки
 const CELL_SIZE = 32;
 const STEP_MS = 180;
-
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -219,4 +218,5 @@ if (menuButton) {
     window.location.href = 'mainMenu.html';
   });
 }
-
+const savedTheme = localStorage.getItem("snakeTheme") || "theme-classic";
+document.body.classList.add(savedTheme);

@@ -9,21 +9,21 @@
     padding: 0;
 }
 body {
-    background-color: rgb(62, 144, 62);
+    background-color:var(--page-bg, rgb(62, 144, 62))
 }
 
 
 header {
     padding: 5px;
-    border-bottom: 5px solid rgb(45, 81, 164);
+    border-bottom: 5px solid var(--header-border, rgb(45, 81, 164));
 
     background-image: repeating-linear-gradient(
         120deg,
-        rgb(57, 100, 201) 0,
-        rgb(57, 100, 201) 28px,
-        rgb(63, 107, 209) 32px,
-        rgb(63, 107, 209) 48px,
-        rgb(57, 100, 201) 52px);
+      var(--header-stripe-1, rgb(57, 100, 201)) 0,
+        var(--header-stripe-1, rgb(57, 100, 201)) 28px,
+        var(--header-stripe-2, rgb(63, 107, 209)) 32px,
+        var(--header-stripe-2, rgb(63, 107, 209)) 48px,
+        var(--header-stripe-1, rgb(57, 100, 201)) 52px);
     text-align: center;
 }
 header h1 {
@@ -80,24 +80,24 @@ main canvas {
     grid-row: 1;
 
     margin: 0;
-    border: 5px solid rgb(0, 133, 0);
+    border: 5px solid var(--field-border, rgb(0, 133, 0));
 
     width: min(500px, 100%);
     aspect-ratio: 1;
-    background-color: rgb(59, 141, 59);
+    background-color: var(--field-bg, rgb(59, 141, 59));
 }
 main button {
 
-    border: 3px solid rgb(0, 133, 0);
+    border: 3px solid var(--field-border, rgb(0, 133, 0));
     padding: 4px;
 
-    background-color: rgb(59, 141, 59);
+    background-color: var(--field-bg, rgb(59, 141, 59));
 
     font-family: Slimamif;
     font-size: 30px;
 }
 main button:hover {
-    background-color: rgb(79, 146, 79);
+    background-color: var(--btn-hover, rgb(79, 146, 79));
 }
 main button:active {
     transform: scale(0.9);
@@ -110,11 +110,11 @@ main #gameOverDiv {
 
     padding: 5px;
 
-    border: 5px solid rgb(0, 133, 0);
+    border: 5px solid var(--field-border, rgb(0, 133, 0));
 
     width: min(300px, 100%);
     box-sizing: border-box;
-    background-color: rgb(59, 141, 59);
+    background-color: var(--field-bg, rgb(59, 141, 59));
 
     font-size: 20px;
     text-align: center;
@@ -142,28 +142,4 @@ main #gameOverDiv {
     main #gameOverDiv {
         grid-row: 3;
     }
-}
-.theme-classic {
-  --field-bg: rgb(59, 141, 59);
-  --field-border: rgb(0, 133, 0);
-  --snake-head: #1e8449;
-  --snake-body: #2ecc71;
-}
-.theme-fire {
-  --field-bg: #4a1c17;
-  --field-border: #922b21;
-  --snake-head: #ff7675;
-  --snake-body: #e74c3c;
-}
-.theme-ocean {
-  --field-bg: #1b3b5c;
-  --field-border: #1f618d;
-  --snake-head: #74b9ff;
-  --snake-body: #3498db;
-}
-.theme-gold {
-  --field-bg: #4a3f11;
-  --field-border: #b7950b;
-  --snake-head: #ffeaa7;
-  --snake-body: #f1c40f;
 }
