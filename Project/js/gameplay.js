@@ -7,6 +7,13 @@ const STEP_MS = 180;
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
+const currentFruit = localStorage.getItem('snakeFruit') || 'ябко.png';
+const appleImg = new Image();
+appleImg.src = `assets/sprites/${currentFruit}`;
+appleImg.onload = () => {
+  if (typeof draw === 'function') draw();
+};
+
 canvas.width = N * CELL_SIZE;
 canvas.height = N * CELL_SIZE;
 
@@ -63,7 +70,6 @@ gameLoop = setInterval(() => {
   update();
   draw();
 }, STEP_MS);
-
 
 const tryAgainButton = document.getElementById('tryAgainButton');
 const menuButton = document.getElementById('menuButton');
