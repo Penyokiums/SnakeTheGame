@@ -5,7 +5,7 @@ body {
     height: 700px;
 }
 
-h1, h2, #ButtonDiv {
+h1, h2, #ButtonDiv, #ThemesDiv {
     text-align: center;
 }
 
@@ -61,7 +61,7 @@ main button {
     height: 25px;
 }
 
-#ButtonDiv button {
+#ButtonDiv button, #ThemesDiv button {
     width: 100px;
     height: 50px;
 }
