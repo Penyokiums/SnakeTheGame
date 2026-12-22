@@ -1,6 +1,7 @@
-const N = 20; // размер поля
-const M = 8; // длина змейки
-const CELL_SIZE = 32;
+const gameMode = localStorage.getItem('snakeMode') || 'classic';
+const N = Number(localStorage.getItem('snakeSize')) || 20;
+const M = Math.min(8, Math.floor(N / 2));
+const CELL_SIZE = Math.floor(640 / N);
 const STEP_MS = 180;
 
 const canvas = document.getElementById('gameCanvas');
@@ -13,22 +14,29 @@ const startX = Math.floor(N / 2);
 const startY = Math.floor(N / 2);
 const snake = [];
 
-let apple = createApple();
-
+let apples = [];
 let score = 0;
 const scoreElement = document.getElementById('score');
 
 let dir = { x: 1, y: 0 };
 let nextDir = { x: 1, y: 0 };
 let gameLoop;
+let hungerTimer;
+let lastEatTime = Date.now();
 
-// Визуальное заполнение змейки
+const currentTheme = localStorage.getItem('snakeTheme') || 'theme-classic';
+document.body.classList.add(currentTheme);
+
+// Инициализация змейки и яблок
 for (let i = 0; i < M; i++) {
   snake.push({
     x: (startX - i + N) % N,
     y: startY
   });
 }
+
+initApples();
+resetHungerTimer();
 
 // Управление
 document.addEventListener('keydown', (e) => {
@@ -56,7 +64,6 @@ gameLoop = setInterval(() => {
   draw();
 }, STEP_MS);
 
-
 const tryAgainButton = document.getElementById('tryAgainButton');
 const menuButton = document.getElementById('menuButton');
 
@@ -64,6 +71,7 @@ const menuButton = document.getElementById('menuButton');
 if (tryAgainButton) {
   tryAgainButton.addEventListener('click', () => {
     clearInterval(gameLoop);
+    clearTimeout(hungerTimer);
     document.getElementById('gameOverDiv').style.display = 'none';
 
     snake.length = 0;
@@ -71,13 +79,14 @@ if (tryAgainButton) {
       snake.push({ x: (startX - i + N) % N, y: startY });
     }
 
-    apple = createApple();
+    dir = { x: 1, y: 0 };
+    nextDir = { x: 1, y: 0 };
 
     score = 0;
     updateScore();
 
-    dir = { x: 1, y: 0 };
-    nextDir = { x: 1, y: 0 };
+    initApples();
+    resetHungerTimer();
 
     draw();
     gameLoop = setInterval(() => {
@@ -90,7 +99,7 @@ if (tryAgainButton) {
 // Функционал кнопки "Главное меню"
 if (menuButton) {
   menuButton.addEventListener('click', () => {
+    clearTimeout(hungerTimer);
     window.location.href = 'mainMenu.html';
   });
 }
-

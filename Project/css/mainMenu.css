@@ -5,7 +5,7 @@ body {
     height: 700px;
 }
 
-h1, h2, #ButtonDiv, #ThemesDiv {
+h1, h2, #ButtonDiv, #ThemeDiv, #SizeDiv {
     text-align: center;
 }
 
@@ -14,29 +14,10 @@ h1 {
     font-size: 64px;
 }
 
-.description {
-    display: none;
-    text-indent: 20px;
-    margin: 10px 0px 0px 10px;
-}
-
-#DescriptionDiv {
-    margin-top: 10px;
-}
-
-button {
-    background-color: #05386B;
-    border: 2px solid #379683;
-    color: #EDF5E1;
-}
-
-footer {
-    background-color: #379683;
-    min-height: 100px;
-    position: fixed;
-    width: 100%;
-    padding: 10px 20px;
-    bottom: 0%;
+h3 {
+    margin: 0;
+    margin-bottom: 48px;
+    font-size: 16px;
 }
 
 main {
@@ -45,15 +26,16 @@ main {
     text-align: center;
 }
 
-h3 {
-    margin: 0;
-    margin-bottom: 48px;
-    font-size: 16px;
-}
-
 a {
     display: block;
     margin-bottom: 24px;
+}
+
+button {
+    background-color: #05386B;
+    border: 2px solid #379683;
+    color: #EDF5E1;
+    cursor: pointer;
 }
 
 main button {
@@ -61,11 +43,103 @@ main button {
     height: 25px;
 }
 
-#ButtonDiv button, #ThemesDiv button {
+#ButtonDiv button, #ThemeDiv button {
     width: 100px;
     height: 50px;
+}
+
+#ThemeDiv button {
+    margin: 0 5px;
+}
+
+.mode-item {
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    margin: 0 5px;
+}
+
+
+.description {
+    display: none;
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    padding: 8px;
+    background-color: #05386B;
+    color: #EDF5E1;
+    border: 2px solid #379683;
+    border-radius: 4px;
+    font-size: 14px;
+    text-indent: 0;
+    margin: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.mode-item:hover .description {
+    display: block;
+}
+
+#SizeDiv {
+    margin-top: 10px;
+}
+
+#fieldSize {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 240px;
+    height: 10px;
+    background: #379683;
+    border: 2px solid #05386B;
+    outline: none;
+    cursor: pointer;
+}
+
+#fieldSize::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 24px;
+    background: #05386B;
+    border: 2px solid #EDF5E1;
+    cursor: pointer;
+}
+
+#fieldSize::-moz-range-thumb {
+    width: 20px;
+    height: 24px;
+    background: #05386B;
+    border: 2px solid #EDF5E1;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+#sizeValue {
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+footer {
+    background-color: #379683;
+    min-height: 30px;
+    position: fixed;
+    width: 100%;
+    padding: 10px 20px;
+    bottom: 0%;
 }
 
 #CustomMenu {
     display: none;
 }
+
+#ButtonDiv button.active, #ThemeDiv button.active {
+    background-color: #EDF5E1;
+    color: #05386B;
+    border-color: #05386B;
+    font-weight: bold;
+}
+

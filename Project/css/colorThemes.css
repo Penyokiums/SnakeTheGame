@@ -3,9 +3,11 @@
   --field-bg: rgb(59, 141, 59);
   --field-border: rgb(0, 133, 0);
   --btn-hover: rgb(79, 146, 79);
-  --snake-head: #1e8449;
-  --snake-body: #2ecc71;
-    --header-stripe-1: rgb(57, 100, 201);
+  --snake-head: #124583;
+  --snake-body: #2c51ad;
+  --grid-line: #5ed35ecb;
+  --header-border: rgb(45, 81, 164);
+  --header-stripe-1: rgb(57, 100, 201);
   --header-stripe-2: rgb(63, 107, 209);
 }
 .theme-fire {
@@ -15,8 +17,9 @@
   --btn-hover: #64261f;
   --snake-head: #ff7675;
   --snake-body: #e74c3c;
+  --grid-line: rgba(255, 118, 117, 0.35);
   --header-border: #641e16;
-    --header-stripe-1: #922b21;
+  --header-stripe-1: #922b21;
   --header-stripe-2: #a93226;
 }
 .theme-ocean {
@@ -26,8 +29,9 @@
   --btn-hover: #244e78;
   --snake-head: #74b9ff;
   --snake-body: #3498db;
-   --header-border: #154360;
-    --header-stripe-1: #1f618d;
+  --grid-line: rgba(116, 185, 255, 0.35);
+  --header-border: #154360;
+  --header-stripe-1: #1f618d;
   --header-stripe-2: #2874a6;
 }
 .theme-gold {
@@ -37,7 +41,8 @@
   --btn-hover: #635417;
   --snake-head: #ffeaa7;
   --snake-body: #f1c40f;
-    --header-border: #7d6608;
-   --header-stripe-1: #b7950b;
+  --grid-line: rgba(255, 234, 167, 0.35);
+  --header-border: #7d6608;
+  --header-stripe-1: #b7950b;
   --header-stripe-2: #d4ac0d;
 }

@@ -17,34 +17,44 @@
 			<button onclick="ShowCustom()">Настройки</button>
 		</main>
 
-	<section id="CustomMenu">
-		<h2>Выбор режимов</h2>
-		<div id="ButtonDiv">
-			<button onclick="FirstBut()">Первый</button>
-			<button onclick="SecondBut()">Второй</button>
-			<button onclick="ThirdBut()">Третий</button>
-			<button onclick="FourthBut()">Четвертый</button>
-		</div>
+		<div id="CustomMenu">
+			<h2>Выбор режимов</h2>
+			<div id="ButtonDiv">
+				<div class="mode-item">
+					<button type="button" data-mode="classic" onclick="SetMode('classic')">Классика</button>
+					<div class="description">Традиционная игра без особенностей</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="flip" onclick="SetMode('flip')">Переворот</button>
+					<div class="description">Описание режима переворот</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="garden" onclick="SetMode('garden')">Яблочный сад</button>
+					<div class="description">Описание яблочного сада</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="hungry" onclick="SetMode('hungry')">Хангри снейк</button>
+					<div class="description">Описание хангри снейк</div>
+				</div>
+			</div>
 
-		<h2>Описание режимов</h2>
-		<div id="DescriptionDiv">
-			<div class="description" id="FirstDesc">Первый режим</div>
-			<div class="description" id="SecondDesc">Второй режим</div>
-			<div class="description" id="ThirdDesc">Третий режим</div>
-			<div class="description" id="FourthDesc">Четвертый режим</div>
+			<h2>Цветовая тема</h2>
+			<div id="ThemeDiv">
+				<button type="button" data-theme="theme-classic" onclick="SetTheme('theme-classic')">Классика</button>
+				<button type="button" data-theme="theme-fire" onclick="SetTheme('theme-fire')">Огонь</button>
+				<button type="button" data-theme="theme-ocean" onclick="SetTheme('theme-ocean')">Океан</button>
+				<button type="button" data-theme="theme-gold" onclick="SetTheme('theme-gold')">Золото</button>
+			</div>
+
+
+			<h2>Размер поля</h2>
+			<div id="SizeDiv">
+				<input type="range" id="fieldSize" min="10" max="30" step="5" value="20" oninput="SetSize(this.value)">
+				<div id="sizeValue">20x20</div>
+			</div>
 		</div>
-		<h2>Цветовая тема</h2>
-		<div id="ThemesDiv">
-			<button type="button" onclick="ClassicTheme()">Классика</button>
-			<button type="button" onclick="FireTheme()">Огонь</button>
-			<button type="button" onclick="OceanTheme()">Океан</button>
-			<button type="button" onclick="GoldTheme()">Золото</button>
-		</div>
-	</section>
 
 	<footer>
-		Тут в комментарии написано, что сюда надо добавить кнопки, чтобы вернуться в меню или чтобы начать игру, но они же уже есть в других местах, ничё не понял зачем тут футер я бы удалил
-		<!-- Добавь сюда или куда-либо кнопки чтоб вернуться в меню или кнопку чтоб играть -->
 	</footer>
 
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
