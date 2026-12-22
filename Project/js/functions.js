@@ -145,14 +145,13 @@ function update() {
   snake.unshift(newHead);
 
   if (ateApple) {
-  score++;
-  updateScore();
+    score++;
+    updateScore();
+    apples.splice(eatenIndex, 1);
 
-  apple = createApple();
-} else {
-  snake.pop();
-}
-}
+    if (gameMode === 'flip') {
+      reverseSnake();
+    }
 
     if (gameMode !== 'garden') {
       const nextApple = createApple();
@@ -164,10 +163,10 @@ function update() {
     if (gameMode === 'hungry') {
       resetHungerTimer();
     }
-   else {
+  } else {
     snake.pop();
   }
-
+}
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -188,18 +187,18 @@ function draw() {
     ctx.stroke();
   }
 
-  if (apple) {
-  ctx.fillStyle = '#e53935';
-  ctx.beginPath();
-  ctx.arc(
-    (apple.x + 0.5) * CELL_SIZE,
-    (apple.y + 0.5) * CELL_SIZE,
-    CELL_SIZE * 0.32,
-    0,
-    Math.PI * 2
-  );
-  ctx.fill();
-}
+  apples.forEach(apple => {
+    ctx.fillStyle = '#e53935';
+    ctx.beginPath();
+    ctx.arc(
+      (apple.x + 0.5) * CELL_SIZE,
+      (apple.y + 0.5) * CELL_SIZE,
+      CELL_SIZE * 0.32,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+  });
 
   snake.forEach((segment, index) => {
     ctx.fillStyle = getSnakeColor(index === 0);

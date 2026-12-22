@@ -14,8 +14,7 @@ const startX = Math.floor(N / 2);
 const startY = Math.floor(N / 2);
 const snake = [];
 
-let apple = createApple();
-
+let apples = [];
 let score = 0;
 const scoreElement = document.getElementById('score');
 
@@ -25,13 +24,19 @@ let gameLoop;
 let hungerTimer;
 let lastEatTime = Date.now();
 
-// Визуальное заполнение змейки
+const currentTheme = localStorage.getItem('snakeTheme') || 'theme-classic';
+document.body.classList.add(currentTheme);
+
+// Инициализация змейки и яблок
 for (let i = 0; i < M; i++) {
   snake.push({
     x: (startX - i + N) % N,
     y: startY
   });
 }
+
+initApples();
+resetHungerTimer();
 
 // Управление
 document.addEventListener('keydown', (e) => {
