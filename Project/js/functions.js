@@ -58,19 +58,11 @@ function getSnakeColor(isHead) {
 function initApples() {
   apples = [];
 
-  if (gameMode === 'garden') {
-    for (let y = 0; y < N; y++) {
-      for (let x = 0; x < N; x++) {
-        const occupied = snake.some(segment => segment.x === x && segment.y === y);
-        if (!occupied) {
-          apples.push({ x, y });
-        }
-      }
-    }
-  } else {
-    const firstApple = createApple();
-    if (firstApple) {
-      apples.push(firstApple);
+  const count = gameMode === 'garden' ? 20 : 1;
+  for (let i = 0; i < count; i++) {
+    const newApple = createApple();
+    if (newApple) {
+      apples.push(newApple);
     }
   }
 }
@@ -155,11 +147,9 @@ function update() {
       reverseSnake();
     }
 
-    if (gameMode !== 'garden') {
-      const nextApple = createApple();
-      if (nextApple) {
-        apples.push(nextApple);
-      }
+    const nextApple = createApple();
+    if (nextApple) {
+      apples.push(nextApple);
     }
 
     if (gameMode === 'hungry') {
@@ -189,17 +179,31 @@ function draw() {
     ctx.stroke();
   }
 
+  ctx.imageSmoothingEnabled = false;
+
   apples.forEach(apple => {
-    ctx.fillStyle = '#e53935';
-    ctx.beginPath();
-    ctx.arc(
-      (apple.x + 0.5) * CELL_SIZE,
-      (apple.y + 0.5) * CELL_SIZE,
-      CELL_SIZE * 0.32,
-      0,
-      Math.PI * 2
-    );
-    ctx.fill();
+    if (appleImg.complete && appleImg.naturalWidth > 0) {
+      const padding = Math.floor(CELL_SIZE * 0.1);
+      const size = CELL_SIZE - padding * 2;
+      ctx.drawImage(
+        appleImg,
+        Math.round(apple.x * CELL_SIZE + padding),
+        Math.round(apple.y * CELL_SIZE + padding),
+        size,
+        size
+      );
+    } else {
+      ctx.fillStyle = '#e53935';
+      ctx.beginPath();
+      ctx.arc(
+        (apple.x + 0.5) * CELL_SIZE,
+        (apple.y + 0.5) * CELL_SIZE,
+        CELL_SIZE * 0.32,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
   });
 
   snake.forEach((segment, index) => {
@@ -212,7 +216,6 @@ function draw() {
     );
   });
 
-  
   const markerCenterX = ((snake[0].x + dir.x + N) % N + 0.5) * CELL_SIZE - dir.x * 5;
   const markerCenterY = ((snake[0].y + dir.y + N) % N + 0.5) * CELL_SIZE - dir.y * 5;
   const perpendicular = { x: -dir.y, y: dir.x };
