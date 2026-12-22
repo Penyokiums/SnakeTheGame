@@ -99,7 +99,3 @@ if (menuButton) {
     window.location.href = 'mainMenu.html';
   });
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> parent of eb4f265 (added sprites for apples, also fixed emount of score that you have after eating the apple)
