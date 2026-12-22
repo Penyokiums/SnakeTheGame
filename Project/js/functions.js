@@ -17,9 +17,11 @@ function colorToRgb(colorStr) {
 }
 
 function triggerGameOver() {
+  const LoseSound = new Audio('assets/sounds/LoseSound.mp3');
   clearInterval(gameLoop);
   clearTimeout(hungerTimer);
   document.getElementById('gameOverDiv').style.display = 'block';
+  LoseSound.play();
   draw();
 }
 
