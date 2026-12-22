@@ -15,7 +15,17 @@ function createApple() {
     return null; // свободных клеток больше нет
   }
 
-  return freeCells[Math.floor(Math.random() * freeCells.length)];
+  const cell = freeCells[Math.floor(Math.random() * freeCells.length)];
+  const spriteIndex =
+    typeof fruitSprites !== 'undefined' && fruitSprites.length > 0
+      ? Math.floor(Math.random() * fruitSprites.length)
+      : 0;
+
+  return {
+    x: cell.x,
+    y: cell.y,
+    spriteIndex
+  };
 }
 
 
@@ -58,13 +68,13 @@ function update() {
   snake.unshift(newHead);
 
   if (ateApple) {
-  score++;
-  updateScore();
+    score += 200;
+    updateScore();
 
-  apple = createApple();
-} else {
-  snake.pop();
-}
+    apple = createApple();
+  } else {
+    snake.pop();
+  }
 }
 
 
@@ -88,17 +98,31 @@ function draw() {
   }
 
   if (apple) {
-  ctx.fillStyle = '#e53935';
-  ctx.beginPath();
-  ctx.arc(
-    (apple.x + 0.5) * CELL_SIZE,
-    (apple.y + 0.5) * CELL_SIZE,
-    CELL_SIZE * 0.32,
-    0,
-    Math.PI * 2
-  );
-  ctx.fill();
-}
+    const sprite =
+      typeof fruitSprites !== 'undefined' ? fruitSprites[apple.spriteIndex] : null;
+
+    if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+      ctx.drawImage(
+        sprite,
+        apple.x * CELL_SIZE,
+        apple.y * CELL_SIZE,
+        CELL_SIZE,
+        CELL_SIZE
+      );
+    } else {
+      // Запасная отрисовка, пока спрайт не загрузился
+      ctx.fillStyle = '#e53935';
+      ctx.beginPath();
+      ctx.arc(
+        (apple.x + 0.5) * CELL_SIZE,
+        (apple.y + 0.5) * CELL_SIZE,
+        CELL_SIZE * 0.32,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+  }
 
   snake.forEach((segment, index) => {
     ctx.fillStyle = index === 0 ? '#124583' : '#2c51ad';
@@ -110,7 +134,6 @@ function draw() {
     );
   });
 
-  
   const markerCenterX = ((snake[0].x + dir.x + N) % N + 0.5) * CELL_SIZE - dir.x * 5;
   const markerCenterY = ((snake[0].y + dir.y + N) % N + 0.5) * CELL_SIZE - dir.y * 5;
   const perpendicular = { x: -dir.y, y: dir.x };
