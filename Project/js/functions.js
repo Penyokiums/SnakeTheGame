@@ -93,17 +93,7 @@ function createApple() {
     return null;
   }
 
-  const cell = freeCells[Math.floor(Math.random() * freeCells.length)];
-  const spriteIndex =
-    typeof fruitSprites !== 'undefined' && fruitSprites.length > 0
-      ? Math.floor(Math.random() * fruitSprites.length)
-      : 0;
-
-  return {
-    x: cell.x,
-    y: cell.y,
-    spriteIndex
-  };
+  return freeCells[Math.floor(Math.random() * freeCells.length)];
 }
 
 function reverseSnake() {
@@ -155,14 +145,13 @@ function update() {
   snake.unshift(newHead);
 
   if (ateApple) {
-    score += 200;
+    score++;
     updateScore();
+    apples.splice(eatenIndex, 1);
 
-    apple = createApple();
-  } else {
-    snake.pop();
-  }
-}
+    if (gameMode === 'flip') {
+      reverseSnake();
+    }
 
     if (gameMode !== 'garden') {
       const nextApple = createApple();
@@ -174,10 +163,10 @@ function update() {
     if (gameMode === 'hungry') {
       resetHungerTimer();
     }
-   else {
+  } else {
     snake.pop();
   }
-
+}
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -198,32 +187,18 @@ function draw() {
     ctx.stroke();
   }
 
-  if (apple) {
-    const sprite =
-      typeof fruitSprites !== 'undefined' ? fruitSprites[apple.spriteIndex] : null;
-
-    if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-      ctx.drawImage(
-        sprite,
-        apple.x * CELL_SIZE,
-        apple.y * CELL_SIZE,
-        CELL_SIZE,
-        CELL_SIZE
-      );
-    } else {
-      // Запасная отрисовка, пока спрайт не загрузился
-      ctx.fillStyle = '#e53935';
-      ctx.beginPath();
-      ctx.arc(
-        (apple.x + 0.5) * CELL_SIZE,
-        (apple.y + 0.5) * CELL_SIZE,
-        CELL_SIZE * 0.32,
-        0,
-        Math.PI * 2
-      );
-      ctx.fill();
-    }
-  }
+  apples.forEach(apple => {
+    ctx.fillStyle = '#e53935';
+    ctx.beginPath();
+    ctx.arc(
+      (apple.x + 0.5) * CELL_SIZE,
+      (apple.y + 0.5) * CELL_SIZE,
+      CELL_SIZE * 0.32,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+  });
 
   snake.forEach((segment, index) => {
     ctx.fillStyle = getSnakeColor(index === 0);
