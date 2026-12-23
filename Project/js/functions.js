@@ -35,6 +35,11 @@ function resetHungerTimer() {
   }
 }
 
+function renderLoop() {
+  draw();
+  requestAnimationFrame(renderLoop);
+}
+
 function getSnakeColor(isHead) {
   const cssColor = isHead
     ? getThemeColor('--snake-head', '#124583')

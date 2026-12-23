@@ -66,10 +66,6 @@ document.addEventListener('keydown', (e) => {
 
 // Игровой цикл
 // Плавная отрисовка (60 FPS)
-function renderLoop() {
-  draw();
-  requestAnimationFrame(renderLoop);
-}
 requestAnimationFrame(renderLoop);
 
 // Логический цикл змейки (раз в STEP_MS)
