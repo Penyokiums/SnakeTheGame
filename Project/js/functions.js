@@ -151,7 +151,7 @@ function update() {
 
   if (ateApple) {
     const eatingSound = new Audio('assets/sounds/EatingSound.mp3');
-    score++;
+    score += Math.floor(Math.random() * (200 - 150 + 1)) + 150;
     updateScore();
     eatingSound.play();
     apples.splice(eatenIndex, 1);
