@@ -1,0 +1,145 @@
+@font-face {
+    font-family: "Slimamif";
+    src: url(../assets/fonts/Slimamif.ttf);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color:var(--page-bg, rgb(62, 144, 62))
+}
+
+
+header {
+    padding: 5px;
+    border-bottom: 5px solid var(--header-border, rgb(45, 81, 164));
+
+    background-image: repeating-linear-gradient(
+        120deg,
+      var(--header-stripe-1, rgb(57, 100, 201)) 0,
+        var(--header-stripe-1, rgb(57, 100, 201)) 28px,
+        var(--header-stripe-2, rgb(63, 107, 209)) 32px,
+        var(--header-stripe-2, rgb(63, 107, 209)) 48px,
+        var(--header-stripe-1, rgb(57, 100, 201)) 52px);
+    text-align: center;
+}
+header h1 {
+    font-family: Slimamif;
+    font-size: 50px;
+    text-shadow: rgba(212, 240, 255, 0.84) 0 0 20px;
+}
+
+
+main {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 500px) minmax(220px, 1fr);
+    grid-template-rows: 1fr;
+    column-gap: 24px;
+    row-gap: 16px;
+    align-items: center;
+    justify-items: center;
+
+    background-image: url(../assets/sprites/bg_dot.svg);
+    background-position: 0 0;
+    background-repeat: repeat;
+
+    animation: animated-bg 2s linear infinite;
+}
+@keyframes animated-bg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 19px 19px;
+    }
+}
+main {
+    font-family: Slimamif;
+    font-size: 40px;
+    text-shadow: rgba(212, 240, 255, 0.84) 0 0 20px;
+}
+main #scoreDiv {
+    grid-column: 1;
+    grid-row: 1;
+
+    text-align: center;
+}
+main #scoreDiv span {
+    font-size: 30px;
+}
+main #scoreDiv #score {
+    font-size: 70px;
+}
+main canvas {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+
+    margin: 0;
+    border: 5px solid var(--field-border, rgb(0, 133, 0));
+
+    width: min(500px, 100%);
+    aspect-ratio: 1;
+    background-color: var(--field-bg, rgb(59, 141, 59));
+}
+main button {
+
+    border: 3px solid var(--field-border, rgb(0, 133, 0));
+    padding: 4px;
+
+    background-color: var(--field-bg, rgb(59, 141, 59));
+
+    font-family: Slimamif;
+    font-size: 30px;
+}
+main button:hover {
+    background-color: var(--btn-hover, rgb(79, 146, 79));
+}
+main button:active {
+    transform: scale(0.9);
+}
+
+main #gameOverDiv {
+    grid-column: 3;
+    grid-row: 1;
+    display: none;
+
+    padding: 5px;
+
+    border: 5px solid var(--field-border, rgb(0, 133, 0));
+
+    width: min(300px, 100%);
+    box-sizing: border-box;
+    background-color: var(--field-bg, rgb(59, 141, 59));
+
+    font-size: 20px;
+    text-align: center;
+}
+#gameOverDiv button {
+    display: block;
+    margin: 3px auto;
+}
+@media (max-width: 1050px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+    }
+    main #scoreDiv,
+    main canvas,
+    main #gameOverDiv {
+        grid-column: 1;
+    }
+    main #scoreDiv {
+        grid-row: 1;
+    }
+    main canvas {
+        grid-row: 2;
+    }
+    main #gameOverDiv {
+        grid-row: 3;
+    }
+}

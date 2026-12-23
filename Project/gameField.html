@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Змейка</title>
+   <link href="css/colorThemes.css" rel="stylesheet">
+  <link href="css/gameField.css" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <h1>Змейка</h1>
+  </header>
+  <main>
+
+      <div id="scoreDiv">
+        Счёт<br>
+        <span>
+          <span id="score">000000</span>
+          очков
+        </span>
+      </div>
+
+      <canvas id="gameCanvas" aria-label="Игровое поле Змейки"></canvas>
+
+      <div id="gameOverDiv">
+        <h2>GameOver</h2>
+                <button id="tryAgainButton">
+          Ещё раз?
+        </button>
+         <button id="menuButton">
+    Главное меню
+  </button>
+      </div>
+
+  </main>
+  <script src="js/functions.js"></script>
+  <script src="js/gameplay.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Змейка</title>
+	<link rel="stylesheet" href="css/mainMenu.css">
+	<link rel="stylesheet" href="css/colorThemes.css">
+</head>
+
+	</head>
+	<body>
+		<main>
+			<h1>ЗМЕЙКА</h1>
+			<h3>Групповой проект по ВвРПО</h3>
+			<a href="gameField.html"><button>Играть</button></a>
+			<button onclick="ShowCustom()">Настройки</button>
+		</main>
+
+		<div id="CustomMenu">
+			<h2>Выбор режимов</h2>
+			<div id="ButtonDiv">
+				<div class="mode-item">
+					<button type="button" data-mode="classic" onclick="SetMode('classic')">Классика</button>
+					<div class="description">Скучно двигайтесь скучной змейкой и скучно собирайте скучные яблоки чтоб скучно становиться больше</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="flip" onclick="SetMode('flip')">Переворот</button>
+					<div class="description">От каждого яблока у змейки слетает башня и она делает очень крутой и сваговый 360 переворот</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="garden" onclick="SetMode('garden')">Фруктовый сад</button>
+					<div class="description">Вы находитесь на фруктовом поле на даче деда, который из-за деменции забыл про нее</div>
+				</div>
+				<div class="mode-item">
+					<button type="button" data-mode="hungry" onclick="SetMode('hungry')">Хангри снейк</button>
+					<div class="description">Змейка живет по правилам реальной жизни, а именно: ты можешь умереть от голода</div>
+				</div>
+			</div>
+
+			<h2>Фрукт</h2>
+			<div id="FruitDiv">
+				<button type="button" data-fruit="ябко.svg" onclick="SetFruit('ябко.svg')">
+					<img src="assets/sprites/ябко.svg" alt="Ябко">
+				</button>
+				<button type="button" data-fruit="вишня.svg" onclick="SetFruit('вишня.svg')">
+					<img src="assets/sprites/вишня.svg" alt="Вишня">
+				</button>
+				<button type="button" data-fruit="виноград.svg" onclick="SetFruit('виноград.svg')">
+					<img src="assets/sprites/виноград.svg" alt="Виноград">
+				</button>
+				<button type="button" data-fruit="кокос.svg" onclick="SetFruit('кокос.svg')">
+					<img src="assets/sprites/кокос.svg" alt="Кокос">
+				</button>
+			</div>
+
+			<h2>Цветовая тема</h2>
+			<div id="ThemeDiv">
+				<button type="button" data-theme="theme-classic" onclick="SetTheme('theme-classic')">Классика</button>
+				<button type="button" data-theme="theme-fire" onclick="SetTheme('theme-fire')">Огонь</button>
+				<button type="button" data-theme="theme-ocean" onclick="SetTheme('theme-ocean')">Океан</button>
+				<button type="button" data-theme="theme-gold" onclick="SetTheme('theme-gold')">Золото</button>
+			</div>
+
+
+			<h2>Размер поля</h2>
+			<div id="SizeDiv">
+				<input type="range" id="fieldSize" min="10" max="30" step="5" value="20" oninput="SetSize(this.value)">
+				<div id="sizeValue">20x20</div>
+			</div>
+
+		</div>
+
+	<footer>
+	</footer>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="js/mainMenu.js"></script>
+	</body>
+</html>
