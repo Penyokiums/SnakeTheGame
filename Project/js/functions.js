@@ -125,7 +125,7 @@ function reverseSnake() {
 }
 
 function updateScore() {
-  scoreElement.textContent = String(score).padStart(4, '0');
+  scoreElement.textContent = String(score).padStart(6, '0');
 }
 
 function update() {
